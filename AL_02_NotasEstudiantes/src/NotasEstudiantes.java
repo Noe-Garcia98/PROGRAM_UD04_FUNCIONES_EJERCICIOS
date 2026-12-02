@@ -11,6 +11,7 @@ public class NotasEstudiantes {
 		
 		int opcion = 0;
 		int nota;
+		
 
 		do {
 			iniciarMenu();
@@ -19,7 +20,7 @@ public class NotasEstudiantes {
 			switch(opcion) {
 			
 			case 1:
-				System.out.println("Añade notas:");
+				System.out.println("Añade notas o pulsa 'Enter' para volver al menu");
 				
 				do {
 				String entrada = sc.nextLine();
@@ -44,10 +45,52 @@ public class NotasEstudiantes {
 				
 			case 2:
 				
+				if (!notas.isEmpty()) {
+					
+					int suma = 0;
+					
+					for (int i = 0; i<notas.size(); i++) {
+						
+						suma += notas.get(i);
+						
+					}
+					
+					double media = suma / notas.size();
+					
+					System.out.println("La media es: " + media);
+						
+					break;	
+					} else {
+						
+						System.out.println("No has añadido ninguna nota.");
+					}
+				
+				 break;
+				 
+			case 3:
+				
+				int notaMin = 0;
+				int notaMax = 0;
+				
+				for (int i = 0; i < notas.size(); i++) {
+					
+					if (notas.get(i) <= notaMin) {
+						
+						notaMin = notas.get(i);
+					} 
+					
+					else if (notas.get(i) >= notaMax) {
+						
+						notaMax = notas.get(i);
+					}
+				}
 				
 				
 				
-			}
+				}
+				
+				
+			
 			
 			
 		} while (opcion != 6);
