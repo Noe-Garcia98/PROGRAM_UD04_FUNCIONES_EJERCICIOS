@@ -139,7 +139,9 @@ public class NotasEstudiantes {
 		double notaMax = notas.get(0);
 		
 		if (notas.isEmpty()) {
+			
 		    System.out.println("No has añadido ninguna nota.");
+		    
 		    return;
 		}
 		
