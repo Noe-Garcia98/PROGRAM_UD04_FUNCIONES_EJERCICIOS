@@ -57,8 +57,6 @@ public class NotasEstudiantes {
 			
 		} while (opcion != 6);
 	
-		
-
 	}
 	
 	public static void iniciarMenu() {
