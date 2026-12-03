@@ -178,13 +178,22 @@ public class NotasEstudiantes {
 		System.out.println("Introduce la nota a eliminar");
 		Double notaEliminada = sc.nextDouble();
 		
-		if (notas.contains(notaEliminada)) {
+		/* if (notas.contains(notaEliminada)) {
 			
 			notas.remove(notaEliminada);
 		} 
 		else { 
 			System.out.println("La nota no existe");
-		}
+		} */ 
+		// Esto solo cuando quieras eliminar la primera que coincida con ese numero
+		
+				
+		/* for(int i = 0; i< notas.size(); i++) {
+			Double nota = notas.get(i);
+			if (notaEliminada.equals(n)) {	
+				// preguntar a victorichi (notas.removeAll(notas);)
+			}
+		} */
 		
 		return;
 	}
