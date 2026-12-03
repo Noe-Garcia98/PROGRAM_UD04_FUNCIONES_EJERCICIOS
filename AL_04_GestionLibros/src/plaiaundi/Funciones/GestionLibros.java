@@ -85,7 +85,14 @@ public class GestionLibros {
 				break;
 			}
 			
-			libros.add(libro);
+		// esto pertenece al caso de ordenar (caso 3) es otra forma de hacerlo sin hacer 2 for.
+			int pos = 0;
+			
+			while (pos < libros.size() && libros.get(pos).compareToIgnoreCase(libro) < 0) {
+			    pos++;
+			}
+			
+			libros.add(pos, libro);
 
 		} while (true);
 		
@@ -103,10 +110,18 @@ public class GestionLibros {
 				
 				return;
 			}
+			else {
 				
+			System.out.println("Libros ordeanos alfabeticamente: ");
+			for (String libro : libros) {
+				
+				System.out.println(libro);
+			}
+			return;	
+			}
 				// ArrayList<String> librosOrdenados = new ArrayList<>(libros); // clonamos el array libros
 				
-				for (int posLibro = 0; posLibro < libros.size(); posLibro++) { // seleccionamos la posicion del libro 
+			/* for (int posLibro = 0; posLibro < libros.size(); posLibro++) { // seleccionamos la posicion del libro 
 					
 					for (int posNueva = posLibro + 1; posNueva < libros.size(); posNueva++) { // compara el libro seleccionado con los libros que se encuentran en las posiciones posteriores.
 						
@@ -119,11 +134,50 @@ public class GestionLibros {
 				            libros.set(posNueva, posActual);
 							
 						}
-					}
-					
-					
+					}	
+			} */	
+		}
+		
+		// CASO 3: CONTAR POR LETRA
+		
+		public static void contarPorLetra() {
+			
+			System.out.println("Añade una letra con la que buscar libros");
+			
+			String entrada = sc.nextLine().trim().toLowerCase();
+			String letra;
+			
+			if (libros.isEmpty()) {
+				
+				System.out.println("No hay títulos de libros introducidos");
+				
+				return;
 			}
 			
-		}
+			if (entrada.length() == 1 && Character.isLetter(entrada.charAt(0))) {
+				
+				letra = entrada;
+				
+				int cont = 0;
+				
+				for (String libro : libros) {
+					
+					if (libro.startsWith(letra)) {
+						
+						cont++;
+						
+					}
+				}
+				
+				System.out.println("La cantidad de títulos con " + letra + " son " + cont);
+				return;
+				
+			} else {
+				
+				System.out.println("No hay ningún título que empiece por esa letra");
+				
+				return;
+			}
 
+		}
 }

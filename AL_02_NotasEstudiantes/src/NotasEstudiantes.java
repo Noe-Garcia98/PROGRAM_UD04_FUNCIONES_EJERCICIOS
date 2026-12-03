@@ -188,12 +188,12 @@ public class NotasEstudiantes {
 		// Esto solo cuando quieras eliminar la primera que coincida con ese numero
 		
 				
-		/* for(int i = 0; i< notas.size(); i++) {
+		 for(int i = 0; i< notas.size(); i++) {
 			Double nota = notas.get(i);
-			if (notaEliminada.equals(n)) {	
-				// preguntar a victorichi (notas.removeAll(notas);)
+			if (notaEliminada.equals(nota)) {	
+				notas.remove(nota);
 			}
-		} */
+		}
 		
 		return;
 	}
