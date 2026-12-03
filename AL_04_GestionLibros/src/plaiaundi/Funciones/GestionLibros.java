@@ -39,7 +39,9 @@ public class GestionLibros {
 					break;
 					
 				case 4:
+					
 					buscarLibro();
+					break;
 					
 				case 5: 
 					System.out.println("¡Chau!");
@@ -162,7 +164,7 @@ public class GestionLibros {
 				
 				for (String libro : libros) {
 					
-					if (libro.startsWith(letra)) {
+					if (libro.toLowerCase().startsWith(letra)) {
 						
 						cont++;
 						
@@ -180,4 +182,36 @@ public class GestionLibros {
 			}
 
 		}
+		
+		// CASO 4: BUSCAR LIBRO ESPECIFICO
+		
+				public static void buscarLibro() {
+					
+					System.out.println("Añade el título del libro para buscarlo");
+					
+					String titLibro = sc.nextLine().trim().toLowerCase();
+					
+					
+									
+					if (libros.isEmpty()) {
+						
+						System.out.println("No hay títulos de libros introducidos");
+						
+						return;
+					}
+					
+					for (String libro : libros) {
+						
+						if (titLibro.equalsIgnoreCase(libro)) {
+						
+							System.out.println("El libro " + libro + " si existe.");
+							return;
+												
+						} else {
+							
+							System.out.println("No existe ningún libro con ese título.");
+							return;
+						}			
+					}
+				}
 }
